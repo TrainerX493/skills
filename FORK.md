@@ -10,7 +10,7 @@ Each hook is marked `<!-- fork: z-stack evidence policy -->` in its SKILL.md, an
 
 | Skill | Hook |
 |---|---|
-| `pr` | The Evidence section comes from `z-stack:pr-evidence`; Summary, Merge Danger, test plan, issue references and review links stay. |
+| `pr` | Rewritten as a short body: problem, fix, evidence, `Closes #n`, then the model and harness. Merge Danger is reduced to one line for changes a revert can't undo. Evidence comes from `z-stack:pr-evidence` where the project policy exists. |
 | `to-spec` | An open layout or interaction choice gets a `z-stack:ui-demo` pick before the spec publishes; the spec names its evidence. |
 | `to-tickets` | Acceptance criteria name each slice's evidence and capture conditions; an open UI choice becomes a blocking ticket. |
 | `implement` | Capture the before state, record evidence after fixes, get the repository's independent review and reinspection, leave the ticket open. |

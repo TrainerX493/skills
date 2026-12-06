@@ -9,165 +9,26 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body:
+The PR body is the summary of the change. Write it in this order, with no preamble and no headings it doesn't need:
 
 ```markdown
-## Summary
+<The problem, in a sentence or two.>
 
-<diagram, diff-sketch, or tree>
+<How you fixed it.>
 
-## Evidence
+<Evidence that it works.>
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+Closes #<n>
 
-## Merge Danger
-
-**Door:** <one-way or two-way>
-
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: potential ramifications of merge>
+<model> · <harness>
 ```
 
-## Sections
-
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
-
-### Summary
-
-Pick the smallest view that makes the key point clear.
-
-- Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+- **Problem:** what was wrong or missing, in the user's domain language (`GLOSSARY.md` when there is one). Not the diff.
+- **Fix:** the approach and the decision a reviewer needs to know. Use a small sketch (a diff of a tree, a call tree, pseudocode) only when it says it faster than a sentence. Don't list files, commits or every change.
+- **Evidence:** a before and an after. Visible changes get before/after images; motion or timing gets a short video. Other changes get the exact test that failed before and passes now, or the output that changed. "Tests pass" alone is a claim. Upload images and videos to GitHub; never commit PR-only assets.
+- **One-way door:** when a revert can't undo the change (a data or format migration, a deletion, something sent or published), say so in one line and what it takes to recover. Otherwise say nothing about risk.
+- **Closes:** one line per issue the PR closes; `Refs #<n>` for related issues it doesn't close.
+- **Last line:** the model and harness that did the work, for example `Claude Opus 5.5 · Claude Code`.
 
 <!-- fork: z-stack evidence policy -->
-When the repository has `docs/agents/z-stack.md`, the Evidence section comes from Z-Stack: read that policy, then call the Skill tool with `z-stack:pr-evidence`. Put its section in this template's Evidence slot and keep Summary, Merge Danger, the test plan, issue references and review links. Evidence holds real before and after results when the body is written, and names anything that couldn't be captured or measured, with the reason. When the Z-Stack skills aren't installed, follow the policy's manual steps and say so.
-
-### Merge Danger
-
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+When the repository has `docs/agents/z-stack.md`, the evidence comes from Z-Stack: read that policy, then call the Skill tool with `z-stack:pr-evidence` and put its section in the evidence slot. Evidence holds real before and after results when the body is written, and names anything that couldn't be captured or measured, with the reason. When the Z-Stack skills aren't installed, follow the policy's manual steps and say so.

@@ -25,8 +25,10 @@ The rules themselves (evidence kinds, review gates, publishing) live in each pro
 The skills are installed with [skills.sh](https://skills.sh) from this fork:
 
 ```sh
-npx skills add TrainerX493/skills -g -a claude-code -y --skill <name> [--skill <name> ...]
+npx skills add TrainerX493/skills -g -a claude-code -a codex -y --skill <name> [--skill <name> ...]
 ```
+
+Name at least two agents. With two or more, skills.sh keeps one canonical copy in `~/.agents/skills` and links each agent to it; with only `claude-code` it copies straight into `~/.claude/skills` and leaves the canonical copies stale.
 
 ## Update from upstream
 

@@ -28,7 +28,7 @@ When the repository has `docs/agents/z-stack.md`, read it first. These gates add
 - **Step 4:** each implementer subagent gets its ticket's evidence requirements and base, and reports the captured evidence with its work.
 - **Step 5:** before the merger subagent merges a ticket, a fresh independent reviewer subagent, started with a fresh context window, reviews it as the repository requires. Corrections get a fresh reinspection.
 - **Step 7:** after fixes, rerun the tests and recapture the evidence they affect.
-- **Step 8:** call the Skill tool twice, for `pr` and for `z-stack:pr-evidence`, to write the body on the final reviewed head, keeping the closing references. Mark the PR ready only when its evidence and required reviews are in. Issues stay open until the reviewed work is integrated under the repository's rules.
+- **Step 8:** call the Skill tool with `pr` to write the body on the final reviewed head, keeping the closing references. Its Evidence section comes from `z-stack:pr-evidence`, so evidence is published once. Mark the PR ready only when its evidence and required reviews are in. Issues stay open until the reviewed work is integrated under the repository's rules.
 
 ## Steps
 

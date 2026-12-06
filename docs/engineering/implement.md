@@ -72,6 +72,10 @@ Probably not. The ticket is more likely too big. A run does codebase exploration
 
 The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference (and its spec, if any) from the issue tracker, states the ticket's title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
 
+**Does it work with Z-Stack?** (this fork)
+
+In a repository that has `docs/agents/z-stack.md`, `implement` captures the before state of a visible change, records evidence after the code-review fixes, gets the repository's independent review and reinspection, and leaves the ticket open for the integration process. Without that file it behaves as upstream.
+
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.

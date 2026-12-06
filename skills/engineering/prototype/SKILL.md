@@ -14,6 +14,9 @@ Identify which question is being answered, using the user's prompt, the surround
 - **"Does this logic / state model feel right?"** → read [LOGIC.md](LOGIC.md).
 - **"What should this look like?"** → read [UI.md](UI.md).
 
+<!-- fork: z-stack evidence policy -->
+When the repository has `docs/agents/z-stack.md` and the question is which of several UI designs to build, call the Skill tool with `z-stack:ui-demo` instead of taking the UI branch.
+
 The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
 
 ## Rules that apply to both

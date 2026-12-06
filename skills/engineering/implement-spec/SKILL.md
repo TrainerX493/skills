@@ -18,6 +18,18 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
 
+<!-- fork: z-stack evidence policy -->
+## Project evidence gates
+
+When the repository has `docs/agents/z-stack.md`, read it first. These gates add to the steps below:
+
+- **Before step 3:** an open significant UI choice gets a `z-stack:ui-demo` pick from the person, recorded in the spec, before tickets that depend on it start. Other frontier tickets keep moving.
+- **Step 3:** a draft PR may open early. It carries no placeholder evidence.
+- **Step 4:** each implementer subagent gets its ticket's evidence requirements and base, and reports the captured evidence with its work.
+- **Step 5:** before the merger subagent merges a ticket, a fresh independent reviewer subagent, started with a fresh context window, reviews it as the repository requires. Corrections get a fresh reinspection.
+- **Step 7:** after fixes, rerun the tests and recapture the evidence they affect.
+- **Step 8:** call the Skill tool twice, for `pr` and for `z-stack:pr-evidence`, to write the body on the final reviewed head, keeping the closing references. Mark the PR ready only when its evidence and required reviews are in. Issues stay open until the reviewed work is integrated under the repository's rules.
+
 ## Steps
 
 1. Read the spec and tickets to understand the task graph.

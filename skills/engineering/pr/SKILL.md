@@ -163,6 +163,9 @@ Screenshots are S-tier - when the environment is set up for it and the change is
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
+<!-- fork: z-stack evidence policy -->
+When the repository has `docs/agents/z-stack.md`, the Evidence section comes from Z-Stack: read that policy, then call the Skill tool with `z-stack:pr-evidence`. Put its section in this template's Evidence slot and keep Summary, Merge Danger, the test plan, issue references and review links. Evidence holds real before and after results when the body is written, and names anything that couldn't be captured or measured, with the reason. When the Z-Stack skills aren't installed, follow the policy's manual steps and say so.
+
 ### Merge Danger
 
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.

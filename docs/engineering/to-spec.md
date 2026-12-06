@@ -62,6 +62,10 @@ No to both. It reads and follows the ADRs for the area it touches, but it does n
 **`/to-tickets` couldn't read my spec: it kept truncating.**
 A tracker issue may not return a very large spec in full, and there is no local copy to use instead. To fix this, do not [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) or [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) between `/to-spec` and `/to-tickets`. Run them in the same window, and `/to-tickets` never has to fetch the spec again.
 
+**Does it work with Z-Stack?** (this fork)
+
+In a repository that has `docs/agents/z-stack.md`, an open layout or interaction choice is settled with a `z-stack:ui-demo` pick before the spec publishes, and the spec names the evidence that will prove the feature. Settled choices aren't reopened. Without that file it behaves as upstream.
+
 ## It's working if
 
 - It starts writing instead of asking you a new round of questions.

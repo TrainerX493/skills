@@ -87,3 +87,8 @@ A change can pass one axis and fail the other:
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
 Reporting them separately stops one axis from masking the other.
+
+<!-- fork: z-stack evidence policy -->
+## Evidence
+
+When the repository has `docs/agents/z-stack.md`, read it and add the change's evidence (the PR's Evidence section or the evidence folder, with the reviewed SHAs) to the Spec sub-agent's prompt, with this addition to its brief: "(d) acceptance criteria whose required evidence is missing, mismatched or captured on a different revision. Run the relevant checks yourself rather than trusting reported results; a screenshot shows appearance, and behavior needs a test or trace." This skill complements the independent review the repository requires. It never stands in for it.

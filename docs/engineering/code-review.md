@@ -80,6 +80,10 @@ Each fix adds new code to review, and the judgement-call half of the Standards a
 
 Yes. It reviews everything since the merge-base with your fixed point: commits, staged and unstaged changes, and new files that git doesn't ignore. Unrelated edits in your working tree get reviewed too, so stash those first.
 
+**Does it work with Z-Stack?** (this fork)
+
+In a repository that has `docs/agents/z-stack.md`, the Spec sub-agent also checks the change's evidence against the acceptance criteria and runs the relevant checks itself. It still doesn't replace an independent review the repository requires. Without that file it behaves as upstream.
+
 ## It's working if
 
 - It refuses to start on a bad ref or an empty diff, before any sub-agent is spawned.

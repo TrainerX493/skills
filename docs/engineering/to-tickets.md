@@ -79,6 +79,10 @@ The template asks for criteria and says nothing about whether they can fail, so 
 **The tickets are published. How do I actually run them?**
 The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is manual: look at the board, count the tickets with no open blockers, and open that many agent sessions. Give each ticket a fresh context, and clear between them. [implement](https://aihero.dev/skills-implement) does not reliably close or check off the ticket when it finishes, on GitHub or in local markdown, so you update the ticket's state yourself.
 
+**Does it work with Z-Stack?** (this fork)
+
+In a repository that has `docs/agents/z-stack.md`, each ticket's acceptance criteria name the evidence that proves the slice and the conditions it is captured under, and an open UI choice becomes its own blocking ticket. Without that file it behaves as upstream.
+
 ## It's working if
 
 - Every ticket has an answer to "what can I demo when this is done?", and the answer is behaviour, not a layer.

@@ -18,6 +18,12 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
+<!-- fork: z-stack evidence policy -->
+When the repository has `docs/agents/z-stack.md`, read it before writing the spec:
+
+- **Open UI choice:** when a significant layout or interaction choice in the spec is still open, call the Skill tool with `z-stack:ui-demo` and wait for the person's pick. Record the picked option and the demo's path or link under Implementation Decisions. Choices already settled in the conversation, an ADR or an earlier pick stay as they are.
+- **Evidence:** under Testing Decisions, name the evidence that will prove the feature, using the policy's evidence kinds.
+
 <spec-template>
 
 ## Problem Statement

@@ -49,6 +49,10 @@ A prototype lives in its own directory and generates a lot of [context](https://
 **Isn't this the fastest possible way to burn tokens?**
 It can be, if you prototype questions you could have answered by talking, or let one prototype sprawl across a whole feature. The comparison that matters isn't tokens against zero; it's [tokens](https://www.aihero.dev/ai-coding-dictionary/token) against building the wrong state model and finding out after it has production callers. Keep the question narrow and the run short, and the spend stays proportionate.
 
+**Does it work with Z-Stack?** (this fork)
+
+In a repository that has `docs/agents/z-stack.md`, a question about which of several UI designs to build goes to `z-stack:ui-demo`, which draws every option side by side for the person to pick. Without that file it behaves as upstream.
+
 ## It's working if
 
 - You can say in one sentence what question the prototype exists to answer, and it's written at the top of the demo, not just in your head.

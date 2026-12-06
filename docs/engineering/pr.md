@@ -62,6 +62,10 @@ Everything except the screenshot. The screenshot is the strongest evidence only 
 
 Not by itself. One user's approach is a standing instruction in the repo's agent docs that every issue, comment, and PR the agent writes ends with a disclosure line. That rule belongs in the repo, where it covers everything the agent posts, rather than in a template for one kind of document.
 
+**Does it work with Z-Stack?** (this fork)
+
+The Evidence section is written by `z-stack:pr-evidence` in a repository that has `docs/agents/z-stack.md`: real before and after screenshots, charts from repeated measurements, or executed test output, pinned to the evidence commit. The rest of the template stays as it is. Without that file it behaves as upstream.
+
 ## It's working if
 
 - You can tell what the PR changes from the Summary visual alone, before opening the diff.

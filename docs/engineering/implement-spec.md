@@ -67,6 +67,10 @@ No. People ask because the skills now reach into implementation: "is Sandcastle 
 
 A worktree holds only what git tracks. Tests that read gitignored fixtures, local databases, or credentials can silently skip there. For a ticket whose verification depends on untracked material, tell the orchestrator to run it in the main checkout instead.
 
+**Does it work with Z-Stack?** (this fork)
+
+In a repository that has `docs/agents/z-stack.md`, each ticket gets an independent review before the merger subagent merges it, draft PRs carry no placeholder evidence, and the PR is marked ready only once its evidence and reviews are in. Without that file it behaves as upstream.
+
 ## It's working if
 
 - Several implementers are running at once whenever the graph allows, not one after another.

@@ -24,7 +24,7 @@ Closes #<n>
 ```
 
 - **Problem:** what was wrong or missing, in the user's domain language (`GLOSSARY.md` when there is one). Not the diff.
-- **Fix:** the approach and the decision a reviewer needs to know. Use a small sketch (a diff of a tree, a call tree, pseudocode) only when it says it faster than a sentence. Don't list files, commits or every change.
+- **Fix:** the approach and the decision a reviewer needs to know. When a visual says it faster than a sentence, pick the smallest one from [visuals.md](visuals.md). Don't list files, commits or every change.
 - **Evidence:** a before and an after. Visible changes get before/after images; motion or timing gets a short video. Other changes get the exact test that failed before and passes now, or the output that changed. "Tests pass" alone is a claim. Upload images and videos to GitHub; never commit PR-only assets.
 - **One-way door:** when a revert can't undo the change (a data or format migration, a deletion, something sent or published), say so in one line and what it takes to recover. Otherwise say nothing about risk.
 - **Closes:** one line per issue the PR closes; `Refs #<n>` for related issues it doesn't close.

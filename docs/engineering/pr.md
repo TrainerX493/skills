@@ -22,4 +22,4 @@ In a repository with `docs/agents/z-stack.md`, the evidence is written by `z-sta
 
 ## Differences from upstream
 
-Upstream's template has three sections: a visual Summary, Evidence, and Merge Danger (one-way or two-way door, plus blast radius). This fork replaces them with a short prose body, keeps the before-and-after evidence rule, and keeps only the one-way door from Merge Danger.
+Upstream's template has three sections: a visual Summary, Evidence, and Merge Danger (one-way or two-way door, plus blast radius). This fork replaces them with a short prose body, keeps the Summary's visuals as an optional reference for the fix, keeps the before-and-after evidence rule, and keeps only the one-way door from Merge Danger.
